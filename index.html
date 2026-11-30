@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARSVIBE | دنیای پارس‌بازها</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #08090b;
+  --panel: #111317;
+  --white: #f5f5f5;
+  --silver: #a8adb5;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: "Vazirmatn", sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.top-line {
+  height: 3px;
+  background: linear-gradient(90deg, #333, #fff, #777, #222);
+}
+
+/* HEADER */
+
+header {
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,9,11,.88);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #888e97;
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+nav a {
+  color: #b5b8be;
+  font-size: 13px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.header-btn {
+  border: 1px solid #555;
+  padding: 9px 18px;
+  border-radius: 3px;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.header-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  padding: 100px 8% 80px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(170,175,185,.12),
+    transparent 70%
+  );
+  left: -150px;
+  top: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+  animation: showup 1s ease forwards;
+}
+
+.eyebrow {
+  color: var(--silver);
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 8vw, 100px);
+  line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+.silver {
+  color: #9298a1;
+}
+
+.hero p {
+  color: #969ba3;
+  font-size: 15px;
+  line-height: 2.2;
+  max-width: 480px;
+  margin-top: 22px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 27px;
+  border: 1px solid white;
+  font-size: 13px;
+  transition: .3s;
+  display: inline-block;
+}
+
+.btn-light {
+  background: white;
+  color: black;
+}
+
+.btn-light:hover {
+  background: transparent;
+  color: white;
+}
+
+.btn-dark {
+  border-color: #444;
+  color: #ddd;
+}
+
+.btn-dark:hover {
+  border-color: white;
+}
+
+.hero-side {
+  position: absolute;
+  left: 8%;
+  bottom: 60px;
+  color: #555b63;
+  font-size: 11px;
+  letter-spacing: 3px;
+  writing-mode: vertical-rl;
+}
+
+/* SECTIONS */
+
+.line {
+  height: 1px;
+  background: var(--border);
+  margin: 0 8%;
+}
+
+.section {
+  padding: 90px 8%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 45px;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.section-heading h2 span {
+  color: #777d86;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: #777d86;
+}
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.car-card {
+  background: #111317;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform .4s, border .4s;
+  position: relative;
+}
+
+.car-card:hover {
+  transform: translateY(-7px);
+  border-color: #555b63;
+}
+
+.car-image {
+  height: 370px;
+  overflow: hidden;
+  position: relative;
+  background: #191b20;
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .7s;
+  filter: brightness(.82);
+}
+.car-card:hover .car-image img {
+  transform: scale(1.06);
+  filter: brightness(1);
+}
+
+.car-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.35),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+.car-number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  font-size: 11px;
+  color: #ddd;
+  letter-spacing: 2px;
+  background: rgba(0,0,0,.45);
+  padding: 7px 12px;
+}
+
+.car-info {
+  padding: 24px;
+}
+
+.car-info-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.car-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tag {
+  color: #858b94;
+  font-size: 10px;
+  border: 1px solid #34373d;
+  padding: 5px 10px;
+}
+
+.caption {
+  color: #b5b8be;
+  font-size: 14px;
+  margin-top: 18px;
+  line-height: 2;
+}
+
+.car-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 17px;
+  display: flex;
+  justify-content: space-between;
+  color: #747982;
+  font-size: 11px;
+}
+
+.car-footer span:last-child {
+  color: #ccc;
+}
+
+/* ABOUT */
+
+.about {
+  background: #101114;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 90px 8%;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 35px;
+  font-weight: 900;
+}
+
+.about h2 span {
+  color: #858b94;
+}
+
+.about p {
+  max-width: 600px;
+  margin: 25px auto 0;
+  line-height: 2.4;
+  font-size: 14px;
+  color: #9a9ea6;
+}
+
+.big-text {
+  font-size: 12px;
+  color: #555b63;
+  letter-spacing: 5px;
+  margin-top: 35px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  color: #696e76;
+  font-size: 11px;
+}
+
+/* ANIMATION */
+
+@keyframes showup {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  header {
+    padding: 17px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .header-btn {
+    display: none;
+  }
+
+  .hero {
+    padding: 100px 6% 90px;
+    min-height: 580px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .hero-side {
+    left: 5%;
+    bottom: 30px;
+  }
+
+  .section {
+    padding: 65px 5%;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: start;
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .car-image {
+    height: 330px;
+  }
+
+  .car-info {
+    padding: 20px;
+  }
+
+  .car-info h3 {
+    font-size: 18px;
+  }
+
+  .about {
+    padding: 70px 6%;
+  }
+
+  .about h2 {
+    font-size: 27px;
+  }
+
+  footer {
+    padding: 30px 5%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .car-image {
+    height: 280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-line"></div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">PARS<span>VIBE.</span></a>
+
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#gallery">گالری</a>
+    <a href="#about">درباره ما</a>
+  </nav>
+
+  <a href="#gallery" class="header-btn">دیدن ماشین‌ها ↙</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      WELCOME TO THE PARS WORLD
+    </div>
+
+    <h1>
+      فراتر از یک<br>
+      <span class="silver">ماشین معمولی.</span>
+    </h1>
+
+    <p>
+      اینجا فقط ماشین نیست؛ یه حسه.
+      دنیای پارس‌بازها، جایی که سادگی با استایل
+      ترکیب میشه و هر ماشین داستان خودش رو داره.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#gallery" class="btn btn-light">
+        دیدن گالری
+      </a>
+
+      <a href="#about" class="btn btn-dark">
+        درباره PARSVIBE
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-side">
+    PEUGEOT PARS • CULTURE • STYLE
+  </div>
+</section>
+
+<div class="line"></div>
+<!-- GALLERY -->
+<section class="section" id="gallery">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">OUR SELECTION</div>
+      <h2>گالری <span>پارس‌بازها</span></h2>
+    </div>
+
+    <p>چهار قاب از دنیای ما.</p>
+  </div>
+
+  <div class="gallery">
+
+    <!-- CAR 1 -->
+    <article class="car-card">
+      <div class="car-image">
+        <img src="images/1.jpg" alt="پژو پارس مشکی">
+        <div class="car-number">01 / BLACK</div>
+      </div>
+
+      <div class="car-info">
+        <div class="car-info-top">
+          <h3>Black Mood</h3>
+          <span class="tag">مشکی</span>
+        </div>
+
+        <p class="caption">
+          وای چشاش... 🖤
+          <br>
+         سرخی نگاش
+        </p>
+
+        <div class="car-footer">
+          <span>PEUGEOT PARS</span>
+          <span>BLACK EDITION</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- CAR 2 -->
+    <article class="car-card">
+      <div class="car-image">
+        <img src="images/2.jpg" alt="پژو پارس نقره‌ای">
+        <div class="car-number">02 / SILVER</div>
+      </div>
+
+      <div class="car-info">
+        <div class="car-info-top">
+          <h3>Silver Soul</h3>
+          <span class="tag">نقره‌ای</span>
+        </div>
+
+        <p class="caption">
+          تمیز، ساده، بی‌حاشیه...
+          <br>
+          ولی محالِ از کنارش راحت رد شی. ✨
+        </p>
+
+        <div class="car-footer">
+          <span>PEUGEOT PARS</span>
+          <span>SILVER STYLE</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- CAR 3 -->
+    <article class="car-card">
+      <div class="car-image">
+        <img src="images/3.jpg" alt="پژو پارس شب">
+        <div class="car-number">03 / NIGHT</div>
+      </div>
+
+      <div class="car-info">
+        <div class="car-info-top">
+          <h3>Night Drive</h3>
+          <span class="tag">شبانه</span>
+        </div>
+
+        <p class="caption">
+          چ رخی... 🛞
+          <br>
+         ی استایل هزار تا حرف..
+        </p>
+
+        <div class="car-footer">
+          <span>PEUGEOT PARS</span>
+          <span>NIGHT VIBES</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- CAR 4 -->
+    <article class="car-card">
+      <div class="car-image">
+        <img src="images/4.jpg" alt="پژو پارس اسپرت">
+        <div class="car-number">04 / STREET</div>
+      </div>
+
+      <div class="car-info">
+        <div class="car-info-top">
+          <h3>Street Legend</h3>
+          <span class="tag">اسپرت</span>
+        </div>
+
+        <p class="caption">
+         ولی مشکی...
+          <br>
+         ی چیز دیگه هست
+        </p>
+
+        <div class="car-footer">
+          <span>PEUGEOT PARS</span>
+          <span>STREET STYLE</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+  <div class="eyebrow">MORE THAN A CAR</div>
+
+  <h2>
+    این فقط یه ماشین <span>نیست.</span>
+  </h2>
+
+  <p>
+    برای بعضیا یه وسیله‌ست؛
+    برای ما یه حس، یه خاطره، یه استایل و یه عشق همیشگی.
+    PARSVIBE برای کسایی ساخته شده که با دیدن یه پارس تمیز،
+    ناخودآگاه دوباره نگاه می‌کنن.
+  </p>
+
+  <div class="big-text">
+    BUILT ON STYLE • DRIVEN BY PASSION
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <a href="#" class="logo">
+    PARS<span>VIBE.</span>
+  </a>
+
+  <p>دنیای پارس‌بازها | ساخته شده با عشق به پارس 🖤</p>
+
+  <p>© 2026 PARSVIBE</p>
+
+</footer>
+
+</body>
+</html>
